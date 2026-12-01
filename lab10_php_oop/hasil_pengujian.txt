@@ -1,0 +1,95 @@
+HASIL PENGUJIAN OTOMATIS - lab10_php_oop (Praktikum 10: PHP OOP & Framework Modular)
+Waktu        : 2026-12-01 21:12:20
+Browser      : Playwright/Chromium headless (interaksi form, klik tombol, POST)
+Base URL     : http://localhost/lab10_php_oop
+Total        : 87 pemeriksaan | 87 PASS | 0 FAIL
+========================================================================================
+ 1. [PASS] Route /beranda/index tanpa index.php (URL rewrite) HTTP 200  | 200
+ 2. [PASS] Template bersama terpakai (header + sidebar + footer)
+ 3. [PASS] Koneksi database tampil di beranda
+ 4. [PASS] Beranda menampilkan ringkasan artikel & kategori
+ 5. [PASS] Menu sidebar memuat seluruh rute aplikasi
+ 6. [PASS] Halaman class Mobil HTTP 200  | 200
+ 7. [PASS] Object default: Merk BMW, warna awal Biru
+ 8. [PASS] method gantiWarna() mengubah warna jadi Merah
+ 9. [PASS] Object kedua independen (Toyota tetap Hijau)
+10. [PASS] Harga diformat Rupiah (Rp 250.000.000)
+11. [PASS] Halaman class Mahasiswa menampilkan 3 object
+12. [PASS] Constructor mengisi nim, nama, program studi
+13. [PASS] Method ubahProgramStudi() hanya mengubah object pertama
+14. [PASS] Halaman class Produk (Pengayaan A) HTTP 200  | 200
+15. [PASS] method ubahHarga() menurunkan harga jadi Rp 90.000.000
+16. [PASS] method tambahStok() menaikkan stok 5 -> 8
+17. [PASS] method kurangiStok() menurunkan stok 20 -> 18
+18. [PASS] Uji koneksi database berhasil
+19. [PASS] Jumlah data tabel users ditampilkan
+20. [PASS] Halaman form HTTP 200  | 200
+21. [PASS] Field text tampil
+22. [PASS] Field email tampil
+23. [PASS] Field password tampil
+24. [PASS] Field date (tanggal lahir) tampil
+25. [PASS] Field radio tampil (jenis kelamin)
+26. [PASS] Field select tampil (agama)
+27. [PASS] Field checkbox tampil (hobi, banyak nilai)
+28. [PASS] Field textarea tampil (alamat)
+29. [PASS] Atribut required pada field wajib
+30. [PASS] Nilai default select (Islam terpilih)
+31. [PASS] Nilai default radio (L terpilih)
+32. [PASS] Nilai default checkbox (Coding terpilih)
+33. [PASS] Nilai default textarea terisi
+34. [PASS] POST tidak valid -> muncul daftar error
+35. [PASS] Data yang sudah diisi tidak hilang (old value)
+36. [PASS] Field yang salah ditandai is-invalid
+37. [PASS] POST valid -> pesan sukses tampil
+38. [PASS] Data kembali tampil di tabel hasil
+39. [PASS] Beberapa nilai checkbox tampil (Membaca, Coding)
+40. [PASS] Password ditampilkan tersamar (asterisk)
+41. [PASS] Tanggal lahir ikut terkirim
+42. [PASS] Input HTML/script di-escape saat ditampilkan kembali
+43. [PASS] Halaman integrasi Form+Database HTTP 200  | 200
+44. [PASS] Form & tabel user tampil
+45. [PASS] POST user dengan email salah ditolak
+46. [PASS] Data user tersimpan (pesan sukses)
+47. [PASS] User baru muncul di daftar
+48. [PASS] User terhapus dari daftar
+49. [PASS] Daftar artikel HTTP 200 (URL rewrite tanpa index.php)  | 200
+50. [PASS] Data awal artikel tampil
+51. [PASS] Tabel & tombol aksi tersedia
+52. [PASS] Sidebar menandai menu artikel aktif
+53. [PASS] Validasi: judul kosong ditolak
+54. [PASS] Validasi: kategori kosong ditolak
+55. [PASS] Validasi: isi kosong ditolak
+56. [PASS] Field yang gagal ditandai is-invalid
+57. [PASS] Data input dipertahankan saat validasi gagal
+58. [PASS] Form tambah artikel memuat semua field
+59. [PASS] Setelah Simpan: redirect ke daftar artikel
+60. [PASS] Setelah Simpan: pesan sukses (flash session) tampil
+61. [PASS] Artikel baru ada di daftar (karakter khusus aman)
+62. [PASS] Karakter HTML pada judul di-escape (bukan tag asli)
+63. [PASS] Kutip ganda & ampersand tampil sebagai teks
+64. [PASS] Form ubah terisi data lama
+65. [PASS] Judul lama terisi di form
+66. [PASS] Kategori lama terpilih
+67. [PASS] Setelah Ubah: judul baru tampil
+68. [PASS] Setelah Ubah: pesan sukses tampil
+69. [PASS] Judul lama sudah tidak ada
+70. [PASS] GET route hapus ditolak (data tidak berubah)  | sebelum=3 sesudah=3
+71. [PASS] Setelah Hapus: pesan sukses tampil
+72. [PASS] Setelah Hapus: artikel hilang dari daftar
+73. [PASS] Validasi browser (required) menampilkan pesan bawaan
+74. [PASS] Daftar kategori HTTP 200  | 200
+75. [PASS] Kategori awal tampil
+76. [PASS] Menu sidebar kategori aktif
+77. [PASS] Validasi nama kategori kosong ditolak
+78. [PASS] Kategori baru tersimpan
+79. [PASS] Form ubah kategori terisi nama lama
+80. [PASS] Kategori berhasil diubah
+81. [PASS] Kategori berhasil dihapus
+82. [PASS] Route tak dikenal -> status 404  | 404
+83. [PASS] Halaman 404 tampil dengan nama route
+84. [PASS] Modul tak dikenal -> 404  | 404
+85. [PASS] Path traversal ditolak whitelist -> 404  | 404
+86. [PASS] Artikel tidak ditemukan -> pesan ramah (200)
+87. [PASS] Tidak ada pesan error PHP/JS selama pengujian
+========================================================================================
+Kesimpulan: 87/87 pemeriksaan lulus.
