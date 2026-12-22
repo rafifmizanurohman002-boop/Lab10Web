@@ -270,3 +270,28 @@ index.php (Front Controller / Router)
    v
 Response HTML ke Browser
 ```
+
+---
+
+## 11. Praktikum 13 — Testing, Debugging, Evaluasi Performa & Usability
+
+Dokumentasi lengkap: **`LAPORAN_PRAKTIKUM_13.md`**. Ringkasan perubahan & bukti:
+
+| Bagian | File |
+|---|---|
+| Endpoint JSON pagination + pencarian | `api/artikel-list.php` (baru) |
+| Fetch API + debounce 350 ms + `textContent` | `assets/js/artikel-list.js` (baru) |
+| Daftar artikel dengan pencarian & navigasi halaman | `module/artikel/index.php` |
+| `countArtikel()`, `countArtikelByJudul()`, `getArtikelPage()` | `class/Database.php` |
+| Perbaikan: beranda memakai `COUNT(*)` | `module/beranda/index.php` |
+| Kompresi gzip (`AddOutputFilterByType DEFLATE`) | `.htaccess` (+ aktifkan `deflate_module` & `filter_module` di `httpd.conf`, restart Apache) |
+| Data uji 62 artikel | `database/data_uji_praktik13.sql` |
+| Pengujian 24 test case (TC + AJ) | `uji_praktik13.py` → `hasil_pengujian_praktik13.txt` |
+| Regression test 87 pemeriksaan | `uji_otomatis.py` → `hasil_pengujian.txt` |
+| Audit performa sebelum/sesudah | `ukur_performa.py` → `hasil_performa_*.txt` |
+| Lighthouse (skor 97 beranda, 100 artikel) | `lighthouse_*.json` |
+| Screenshot pengujian | `screenshots/p13-*.png` (20 file) |
+
+**Hasil pengujian:** `24 test case | 23 PASS | 0 FAIL | 1 TIDAK RELEVAN (autentikasi tidak
+tersedia)` dan regression `87/87 PASS`. Transfer halaman daftar artikel turun
+**50.336 → 6.218 byte (−87,6%)** setelah pagination + kompresi.

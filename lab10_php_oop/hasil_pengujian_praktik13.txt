@@ -1,0 +1,39 @@
+HASIL PENGUJIAN PRAKTIKUM 13 - lab10_php_oop
+Testing, Debugging, Evaluasi Performa dan Usability
++ Materi Tambahan: Pagination & Pencarian Data Berbasis AJAX
+================================================================================================
+Waktu mulai   : 2026-12-22 22:18:37
+Waktu selesai : 2026-12-22 22:19:07
+Browser       : Playwright/Chromium 156.0.8078.4 (headless)
+Sistem        : Windows-11-10.0.26300-SP0
+Server        : Apache (XAMPP) + MySQL/MariaDB, base URL http://localhost/lab10_php_oop
+Total         : 24 test case | 23 PASS | 0 FAIL | 1 TIDAK RELEVAN
+================================================================================================
+ID      Status          Nama test case                                            Hasil aktual / bukti
+------------------------------------------------------------------------------------------------
+TC-01   PASS            Beranda tampil & ringkasan jumlah artikel konsisten       HTTP 200; jumlah artikel di beranda=62, di API=62  [bukti: p13-tc01-beranda.png]
+TC-02   PASS            Validasi form menolak field wajib kosong                  3 pesan validasi tampil; data tidak tersimpan (sebelum=62, sesudah=62)  [bukti: p13-tc02-validasi.png]
+TC-02b  PASS            Pesan validasi server tampil di halaman form              error-list tampil di atas form  [bukti: p13-tc02-validasi.png]
+TC-03   PASS            Create: artikel baru tersimpan & muncul di daftar         redirect ke daftar + pesan sukses + baris baru tampil  [bukti: p13-tc03-create.png]
+TC-04   PASS            Update: perubahan tersimpan & ditampilkan                 judul lama tergantikan, pesan sukses tampil  [bukti: p13-tc04-update.png]
+TC-05   PASS            Delete: artikel terhapus dari daftar                      konfirmasi diterima, baris hilang, pesan sukses tampil  [bukti: p13-tc05-delete.png]
+TC-06   PASS            Keamanan: route hapus menolak GET                         data tidak berubah (sebelum=62, sesudah=62); GET dialihkan dengan pesan penolakan  [bukti: p13-tc06-get-ditolak.png]
+TC-07   PASS            Routing whitelist: route tak dikenal -> 404               HTTP 404 + halaman 404 tampil  [bukti: p13-tc07-404.png]
+TC-08   PASS            Keamanan: path traversal ditolak whitelist                HTTP 404 untuk path traversal  [bukti: catatan pada laporan]
+TC-09   PASS            Keamanan: input <script> di-escape saat ditampilkan       script tampil sebagai teks, tidak dieksekusi  [bukti: p13-tc09-xss.png]
+TC-10   PASS            CRUD kategori + validasi nama kosong                      tambah/ubah/hapus berhasil; nama kosong ditolak  [bukti: p13-tc10-kategori.png]
+TC-11   PASS            API berhasil: status & format JSON sesuai                 HTTP 200, content-type=application/json, 10 data/halaman  [bukti: p13-tc11-api-ok.png]
+TC-12   PASS            API gagal/input tidak valid ditangani tanpa bocor detail  page=abc -> 1; page=999 -> di-clamp ke halaman terakhir; per_page=999 -> 10; tidak ada detail internal  [bukti: p13-tc12-api-invalid.png]
+TC-13   TIDAK RELEVAN   Login valid / tidak valid / akses tanpa sesi / logout     Aplikasi Lab10Web (Praktikum 10) tidak memiliki fitur autentikasi/sesi/login; seluruh halaman terbuka untuk semua pengunjung. Tidak diuji agar tidak dinyatakan PASS tanpa fitur.  [bukti: -]
+AJ-01   PASS            Halaman pertama: maks 10 data + info halaman benar        10 baris; label='Sebelumnya Halaman 1 dari 7 Berikutnya'; status='62 data ditemukan.'  [bukti: p13-aj01-halaman-1.png]
+AJ-02   PASS            Tombol Berikutnya: pindah halaman tanpa reload penuh      id 62 -> 52; penanda halaman tetap ada (tidak ada reload)  [bukti: p13-aj02-halaman-2.png]
+AJ-03   PASS            Tombol Sebelumnya: kembali ke halaman awal                kembali ke id 62  [bukti: p13-aj03-kembali.png]
+AJ-04   PASS            Pencarian cocok: hanya data yang sesuai ditampilkan       1 baris; status='1 data ditemukan.'  [bukti: p13-aj04-pencarian-cocok.png]
+AJ-05   PASS            Pencarian tidak cocok: pesan 'Data tidak ditemukan'       status='0 data ditemukan.'  [bukti: p13-aj05-pencarian-kosong.png]
+AJ-06   PASS            Kata kunci berubah di halaman akhir -> request halaman 1  sebelum='Sebelumnya Halaman 7 dari 7 Berikutnya'; sesudah label='(kosong - hanya 1 halaman)'; request terakhir = ...q=Pagination+07&page=1  [bukti: p13-aj06-reset-halaman.png]
+AJ-07   PASS            Input kosong: seluruh data tampil kembali + pagination    10 baris; status='62 data ditemukan.'  [bukti: p13-aj07-input-kosong.png]
+AJ-08   PASS            Request gagal: pesan ramah, aplikasi tidak crash & pulih  pesan error tampil=True, pagination dikosongkan=True, pulih setelah request berhasil=True  [bukti: p13-aj08-request-gagal.png]
+AJ-09   PASS            Debounce 350 ms: ketik cepat hanya memicu 1 request       1 request untuk 10 huruf (tanpa debounce ~10 request)  [bukti: p13-aj09-debounce.png]
+TC-14   PASS            Tidak ada error JavaScript/PHP selama pengujian           console bersih  [bukti: catatan pada laporan]
+================================================================================================
+Kesimpulan: 23/23 test case lulus, 1 tidak relevan (fitur tidak tersedia).

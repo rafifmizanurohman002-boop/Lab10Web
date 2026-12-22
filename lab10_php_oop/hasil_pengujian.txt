@@ -1,5 +1,5 @@
 HASIL PENGUJIAN OTOMATIS - lab10_php_oop (Praktikum 10: PHP OOP & Framework Modular)
-Waktu        : 2026-12-01 21:12:20
+Waktu        : 2026-12-22 22:19:39
 Browser      : Playwright/Chromium headless (interaksi form, klik tombol, POST)
 Base URL     : http://localhost/lab10_php_oop
 Total        : 87 pemeriksaan | 87 PASS | 0 FAIL
@@ -73,7 +73,7 @@ Total        : 87 pemeriksaan | 87 PASS | 0 FAIL
 67. [PASS] Setelah Ubah: judul baru tampil
 68. [PASS] Setelah Ubah: pesan sukses tampil
 69. [PASS] Judul lama sudah tidak ada
-70. [PASS] GET route hapus ditolak (data tidak berubah)  | sebelum=3 sesudah=3
+70. [PASS] GET route hapus ditolak (data tidak berubah)  | sebelum=10 sesudah=10
 71. [PASS] Setelah Hapus: pesan sukses tampil
 72. [PASS] Setelah Hapus: artikel hilang dari daftar
 73. [PASS] Validasi browser (required) menampilkan pesan bawaan

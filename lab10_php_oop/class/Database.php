@@ -68,6 +68,49 @@ class Database
         return $result->fetch_all(MYSQLI_ASSOC);
     }
 
+    /** Jumlah seluruh artikel (tanpa mengambil barisnya). */
+    public function countArtikel()
+    {
+        $result = $this->conn->query("SELECT COUNT(*) AS total FROM artikel");
+        return (int) $result->fetch_assoc()["total"];
+    }
+
+    /**
+     * Jumlah artikel yang judulnya mengandung kata kunci (pagination AJAX).
+     * Prepared statement: kata kunci tidak pernah digabung ke string SQL.
+     */
+    public function countArtikelByJudul($keyword)
+    {
+        $like = "%" . $keyword . "%";
+        $stmt = $this->conn->prepare(
+            "SELECT COUNT(*) AS total FROM artikel WHERE judul LIKE ?"
+        );
+        $stmt->bind_param("s", $like);
+        $stmt->execute();
+        $total = (int) $stmt->get_result()->fetch_assoc()["total"];
+        $stmt->close();
+        return $total;
+    }
+
+    /**
+     * Ambil satu halaman artikel (LIMIT/OFFSET) untuk pagination AJAX.
+     * $limit dan $offset diikat sebagai integer agar tetap aman.
+     */
+    public function getArtikelPage($keyword, $limit, $offset)
+    {
+        $like = "%" . $keyword . "%";
+        $stmt = $this->conn->prepare(
+            "SELECT id, judul, kategori, status, tag, isi
+             FROM artikel WHERE judul LIKE ?
+             ORDER BY id DESC LIMIT ? OFFSET ?"
+        );
+        $stmt->bind_param("sii", $like, $limit, $offset);
+        $stmt->execute();
+        $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+        return $rows;
+    }
+
     public function getArtikelById($id)
     {
         $stmt = $this->conn->prepare(

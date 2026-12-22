@@ -1,0 +1,22 @@
+Halaman 1 - Beranda (beranda/index)
+  URL                     : http://localhost/lab10_php_oop/beranda/index
+  Jumlah request          : 2
+  Transferred size (total): 2.909 bytes
+  Resource paling besar   : style.css (1.550 bytes)
+  Request paling lambat   : style.css (235 ms)
+  DOMContentLoaded        : 74 ms
+  Load event              : 93 ms
+  Kompresi (gzip/br)      : YA
+  Status HTTP             : 200
+
+Halaman 2 - Daftar Artikel (artikel/index)
+  URL                     : http://localhost/lab10_php_oop/artikel/index
+  Jumlah request          : 4
+  Transferred size (total): 6.218 bytes
+  Resource paling besar   : artikel-list.js (1.954 bytes)
+  Request paling lambat   : artikel-list.php (173 ms)
+  DOMContentLoaded        : 135 ms
+  Load event              : 156 ms
+  Kompresi (gzip/br)      : YA
+  Status HTTP             : 200
+

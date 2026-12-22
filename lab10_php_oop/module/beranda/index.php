@@ -3,7 +3,9 @@
 $pesanKoneksi = "";
 try {
     $dbBeranda = new Database();
-    $jumlahArtikel = count($dbBeranda->getAllArtikel());
+    // Praktikum 13: cukup COUNT(*) - tidak lagi mengambil seluruh baris
+    // (termasuk kolom isi yang berat) hanya untuk menghitung jumlah.
+    $jumlahArtikel = $dbBeranda->countArtikel();
     $jumlahKategori = count($dbBeranda->getAllKategori());
     $dbBeranda->close();
     $pesanKoneksi = "Koneksi database <code>latihan_oop</code> berhasil.";
